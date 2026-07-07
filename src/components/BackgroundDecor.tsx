@@ -1,9 +1,9 @@
 import { Box, useTheme } from "@mui/material";
 
 /**
- * Hand-crafted frosted-glass backdrop: a soft vertical wash with three
- * large pastel blobs, heavily blurred so the glass surfaces above have
- * something to refract.
+ * Hand-crafted frosted-glass backdrop: soft vertical wash plus large
+ * saturated pastel blobs — strong enough that the blurred glass
+ * surfaces above visibly refract them.
  */
 export default function BackgroundDecor() {
   const { palette } = useTheme();
@@ -11,14 +11,16 @@ export default function BackgroundDecor() {
 
   const blobs: Array<{ top: string; left: string; size: number; color: string }> = isDark
     ? [
-        { top: "-12%", left: "-8%", size: 560, color: "rgba(59, 130, 246, 0.18)" },
-        { top: "35%", left: "68%", size: 640, color: "rgba(14, 165, 233, 0.14)" },
-        { top: "72%", left: "8%", size: 520, color: "rgba(99, 102, 241, 0.14)" },
+        { top: "-10%", left: "-8%", size: 680, color: "rgba(59, 130, 246, 0.3)" },
+        { top: "25%", left: "65%", size: 760, color: "rgba(14, 165, 233, 0.24)" },
+        { top: "58%", left: "5%", size: 640, color: "rgba(99, 102, 241, 0.24)" },
+        { top: "82%", left: "60%", size: 560, color: "rgba(59, 130, 246, 0.2)" },
       ]
     : [
-        { top: "-12%", left: "-8%", size: 560, color: "rgba(147, 197, 253, 0.55)" },
-        { top: "35%", left: "68%", size: 640, color: "rgba(186, 230, 253, 0.6)" },
-        { top: "72%", left: "8%", size: 520, color: "rgba(199, 210, 254, 0.5)" },
+        { top: "-10%", left: "-8%", size: 680, color: "rgba(96, 165, 250, 0.75)" },
+        { top: "25%", left: "65%", size: 760, color: "rgba(125, 211, 252, 0.8)" },
+        { top: "58%", left: "5%", size: 640, color: "rgba(165, 180, 252, 0.7)" },
+        { top: "82%", left: "60%", size: 560, color: "rgba(147, 197, 253, 0.65)" },
       ];
 
   return (
@@ -31,7 +33,7 @@ export default function BackgroundDecor() {
         overflow: "hidden",
         background: isDark
           ? "linear-gradient(180deg, #10141C 0%, #131926 100%)"
-          : "linear-gradient(180deg, #F2F6FB 0%, #E9EFF8 100%)",
+          : "linear-gradient(180deg, #F2F6FB 0%, #E7EEF9 100%)",
       }}
     >
       {blobs.map((blob, i) => (
@@ -45,7 +47,7 @@ export default function BackgroundDecor() {
             height: blob.size,
             borderRadius: "50%",
             background: `radial-gradient(circle, ${blob.color} 0%, transparent 70%)`,
-            filter: "blur(80px)",
+            filter: "blur(70px)",
           }}
         />
       ))}

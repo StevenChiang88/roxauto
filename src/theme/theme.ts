@@ -3,17 +3,19 @@ import { alpha, createTheme, type PaletteMode, type Theme } from "@mui/material"
 /**
  * Frosted Glass — airy, macOS-like. Soft pastel canvas behind
  * translucent white surfaces with heavy blur and hairline light borders.
+ * CTAs pop in warm coral-orange against the cool blue/white palette.
  */
 const RADIUS = 10;
 const ACCENT = "#3B82F6";
-const ACCENT_SECONDARY = "#0EA5E9";
+const POP = "#F4511E";
+const POP_GRADIENT = "linear-gradient(120deg, #FF8A3D 0%, #F4511E 100%)";
 
 export const BRAND = {
   cta: {
-    background: "linear-gradient(120deg, rgba(37, 99, 235, 0.88) 0%, rgba(59, 130, 246, 0.78) 100%)",
+    background: "linear-gradient(120deg, rgba(37, 99, 235, 0.82) 0%, rgba(59, 130, 246, 0.72) 100%)",
     color: "#FFFFFF",
     backdropFilter: "blur(20px)",
-    border: "1px solid rgba(255,255,255,0.35)",
+    border: "1px solid rgba(255,255,255,0.4)",
   },
   heroOverlay: "linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6))",
 } as const;
@@ -21,14 +23,15 @@ export const BRAND = {
 export function getTheme(mode: PaletteMode): Theme {
   const isDark = mode === "dark";
 
-  const glassBorder = isDark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.65)";
-  const glassBg = isDark ? "rgba(22, 28, 40, 0.55)" : "rgba(255, 255, 255, 0.55)";
+  const glassBg = isDark ? "rgba(24, 31, 44, 0.5)" : "rgba(255, 255, 255, 0.45)";
+  const glassBorder = isDark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.75)";
+  const glassHighlight = isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.85)";
 
   return createTheme({
     palette: {
       mode,
       primary: { main: ACCENT },
-      secondary: { main: ACCENT_SECONDARY, contrastText: "#FFFFFF" },
+      secondary: { main: POP, contrastText: "#FFFFFF" },
       background: isDark
         ? { default: "#10141C", paper: glassBg }
         : { default: "#EEF2F7", paper: glassBg },
@@ -52,11 +55,10 @@ export function getTheme(mode: PaletteMode): Theme {
         styleOverrides: {
           root: {
             backgroundImage: "none",
-            backgroundColor: isDark ? "rgba(16, 20, 28, 0.6)" : "rgba(255, 255, 255, 0.6)",
+            backgroundColor: isDark ? "rgba(16, 20, 28, 0.6)" : "rgba(255, 255, 255, 0.55)",
             backdropFilter: "blur(20px) saturate(180%)",
             color: isDark ? "#EDF1F7" : "#1C2434",
-            boxShadow: "none",
-            borderBottom: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(28,36,52,0.08)"}`,
+            boxShadow: `inset 0 -1px 0 ${isDark ? "rgba(255,255,255,0.1)" : "rgba(28,36,52,0.08)"}`,
           },
         },
       },
@@ -64,11 +66,26 @@ export function getTheme(mode: PaletteMode): Theme {
         styleOverrides: {
           root: { borderRadius: RADIUS, paddingInline: "1.4rem", paddingBlock: "0.6rem" },
           containedPrimary: {
-            boxShadow: "0 8px 24px -10px rgba(59, 130, 246, 0.7)",
-            ":hover": { boxShadow: "0 10px 28px -8px rgba(59, 130, 246, 0.8)" },
+            background: POP_GRADIENT,
+            color: "#FFFFFF",
+            boxShadow: "0 8px 24px -10px rgba(244, 81, 30, 0.75)",
+            ":hover": {
+              background: "linear-gradient(120deg, #FF9A55 0%, #FF5C2B 100%)",
+              boxShadow: "0 10px 28px -8px rgba(244, 81, 30, 0.85)",
+            },
+          },
+          containedSecondary: {
+            background: POP_GRADIENT,
+            color: "#FFFFFF",
+            boxShadow: "0 8px 24px -10px rgba(244, 81, 30, 0.75)",
+            ":hover": {
+              background: "linear-gradient(120deg, #FF9A55 0%, #FF5C2B 100%)",
+              boxShadow: "0 10px 28px -8px rgba(244, 81, 30, 0.85)",
+            },
           },
           outlinedPrimary: {
-            backgroundColor: alpha("#FFFFFF", isDark ? 0.04 : 0.4),
+            borderColor: alpha(ACCENT, 0.5),
+            backgroundColor: alpha("#FFFFFF", isDark ? 0.06 : 0.45),
             backdropFilter: "blur(12px)",
           },
         },
@@ -79,17 +96,17 @@ export function getTheme(mode: PaletteMode): Theme {
             backgroundImage: "none",
             borderRadius: RADIUS,
             backgroundColor: glassBg,
-            backdropFilter: "blur(20px) saturate(160%)",
+            backdropFilter: "blur(24px) saturate(180%)",
             border: `1px solid ${glassBorder}`,
-            boxShadow: isDark
-              ? "0 8px 32px rgba(0, 0, 0, 0.35)"
-              : "0 8px 32px rgba(28, 36, 52, 0.08)",
+            boxShadow: `inset 0 1px 0 ${glassHighlight}, ${
+              isDark ? "0 8px 32px rgba(0, 0, 0, 0.35)" : "0 8px 32px rgba(28, 36, 52, 0.1)"
+            }`,
             transition: "transform 0.25s ease, box-shadow 0.25s ease",
             ":hover": {
               transform: "translateY(-3px)",
-              boxShadow: isDark
-                ? "0 14px 40px rgba(0, 0, 0, 0.5)"
-                : "0 14px 40px rgba(28, 36, 52, 0.14)",
+              boxShadow: `inset 0 1px 0 ${glassHighlight}, ${
+                isDark ? "0 14px 44px rgba(0, 0, 0, 0.5)" : "0 14px 44px rgba(28, 36, 52, 0.16)"
+              }`,
             },
           },
         },
@@ -107,7 +124,7 @@ export function getTheme(mode: PaletteMode): Theme {
         styleOverrides: {
           paper: {
             backgroundImage: "none",
-            backgroundColor: isDark ? "rgba(22, 28, 40, 0.75)" : "rgba(255, 255, 255, 0.75)",
+            backgroundColor: isDark ? "rgba(24, 31, 44, 0.75)" : "rgba(255, 255, 255, 0.75)",
             backdropFilter: "blur(20px) saturate(180%)",
             border: `1px solid ${glassBorder}`,
           },
