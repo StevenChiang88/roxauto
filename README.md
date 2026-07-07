@@ -24,8 +24,11 @@ npm run preview        # preview the build
 
 ## Branches
 
-- `style/clean` — bright corporate look (blue accent, light-first)
-- `style/industrial` — modern industrial look (safety orange, dark-first)
+- `style/frosted-glass` — airy frosted-glass look: pastel backdrop, translucent blurred white surfaces
+- `style/glassmorphism` — dark-first glassmorphism: vivid gradient mesh, glass cards, neon cyan/violet accents
+- `style/minimalism` — black & white minimalism: zero radius, hairline borders, no shadows
+
+All three share the same layout/components; the look is driven by `src/theme/theme.ts` + `src/components/BackgroundDecor.tsx`.
 
 ## SEO
 
