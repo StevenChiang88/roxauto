@@ -17,7 +17,7 @@ export default function HomeBanner() {
             <Typography
               sx={{ color: "primary.main", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", fontSize: "0.8rem", mb: 2 }}
             >
-              {t("About.AboutTitle")} · Since 1976
+              Rox Auto Parts · Since 1976
             </Typography>
             <Typography variant="h1" component="h1" sx={{ color: "text.primary" }}>
               {t("HomePage.BannerTitle1")}{" "}
