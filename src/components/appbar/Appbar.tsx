@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  alpha,
   AppBar,
   Box,
   Container,
@@ -44,17 +43,7 @@ export default function Appbar() {
 
   return (
     <>
-      <AppBar
-        position="fixed"
-        elevation={0}
-        sx={{
-          backgroundColor: alpha(theme.palette.background.paper, 0.85),
-          backdropFilter: "blur(12px)",
-          borderBottom: 1,
-          borderColor: "divider",
-          color: "text.primary",
-        }}
-      >
+      <AppBar position="fixed" elevation={0}>
         <Container maxWidth="lg">
           <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
             <Logo />

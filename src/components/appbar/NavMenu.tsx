@@ -33,7 +33,7 @@ export default function NavMenu({ direction = "row", onNavigate }: NavMenuProps)
             fontSize: "0.95rem",
             px: 1.75,
             py: 1,
-            borderRadius: 2,
+            borderRadius: 1,
             transition: "color 0.2s ease, background-color 0.2s ease",
             "&:hover": { color: "text.primary", backgroundColor: "action.hover" },
             "&.active": { color: "primary.main" },

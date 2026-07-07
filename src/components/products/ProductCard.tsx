@@ -11,7 +11,7 @@ interface ProductCardProps {
 export default function ProductCard({ name, english }: ProductCardProps) {
   return (
     <Grid item xs={12} sm={6} md={3}>
-      <Card sx={{ height: "100%", borderRadius: 4 }}>
+      <Card sx={{ height: "100%" }}>
         <CardMedia component="img" image={getImage(`Products/${english}.jpg`)} alt={english} loading="lazy" />
         <CardContent>
           <Typography variant="h4" component="h3" align="center">

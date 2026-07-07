@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Box, CircularProgress, CssBaseline, ThemeProvider, useMediaQuery, type PaletteMode } from "@mui/material";
 import Appbar from "./components/appbar/Appbar";
+import BackgroundDecor from "./components/BackgroundDecor";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
 import HomePage from "./pages/HomePage";
@@ -47,6 +48,7 @@ export default function App() {
     <ColorModeContext.Provider value={colorMode}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <BackgroundDecor />
         <ScrollToTop />
         <Appbar />
         <Suspense

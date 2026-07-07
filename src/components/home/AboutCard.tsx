@@ -10,7 +10,7 @@ interface AboutCardProps {
 export default function AboutCard({ icon, title, text }: AboutCardProps) {
   return (
     <Grid item xs={12} sm={6}>
-      <Card sx={{ height: "100%", p: 3, textAlign: "center", borderRadius: 4 }}>
+      <Card sx={{ height: "100%", p: 3, textAlign: "center" }}>
         <Grid container direction="column" alignItems="center" spacing={1.5}>
           <Grid item>
             <img src={getImage(`icons/${icon}`)} alt="" aria-hidden height={44} loading="lazy" />

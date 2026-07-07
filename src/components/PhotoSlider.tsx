@@ -20,7 +20,7 @@ interface PhotoSliderProps {
 
 export default function PhotoSlider({ photos, altPrefix }: PhotoSliderProps) {
   return (
-    <Box sx={{ width: "100%", maxWidth: 520, mx: "auto", ".slick-slide img": { borderRadius: 3 } }}>
+    <Box sx={{ width: "100%", maxWidth: 520, mx: "auto", ".slick-slide img": { borderRadius: 1 } }}>
       <Slider {...settings}>
         {photos.map((photo, index) => (
           <Box

@@ -1,5 +1,6 @@
 import { Box, Container, Typography } from "@mui/material";
 import { getImage } from "../lib/images";
+import { BRAND } from "../theme/theme";
 
 interface PageBannerProps {
   title: string;
@@ -14,7 +15,7 @@ export default function PageBanner({ title, content }: PageBannerProps) {
         position: "relative",
         color: "#FFFFFF",
         py: { xs: 8, md: 12 },
-        backgroundImage: `linear-gradient(rgba(10, 15, 28, 0.72), rgba(10, 15, 28, 0.72)), url(${getImage("GeneralBannerImg.png")})`,
+        backgroundImage: `${BRAND.heroOverlay}, url(${getImage("GeneralBannerImg.png")})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}

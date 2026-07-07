@@ -2,6 +2,7 @@ import { Box, Container, Typography } from "@mui/material";
 import { ArrowForward } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import CtaButton from "./CtaButton";
+import { BRAND } from "../theme/theme";
 
 /** Full-width call-to-action band. */
 export default function ContactBox() {
@@ -16,9 +17,11 @@ export default function ContactBox() {
           justifyContent: "space-between",
           gap: 3,
           p: { xs: 4, md: 6 },
-          borderRadius: 4,
-          color: "#FFFFFF",
-          background: "linear-gradient(120deg, #2563EB 0%, #1E40AF 100%)",
+          borderRadius: 1,
+          color: BRAND.cta.color,
+          background: BRAND.cta.background,
+          backdropFilter: BRAND.cta.backdropFilter,
+          border: BRAND.cta.border,
         }}
       >
         <Box>

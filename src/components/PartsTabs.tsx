@@ -52,7 +52,7 @@ export default function PartsTabs({ tabs, ariaLabel }: PartsTabsProps) {
                   src={tab.image}
                   alt={tab.imageAlt ?? tab.label}
                   loading="lazy"
-                  sx={{ width: { xs: "100%", sm: 380, md: 480 }, borderRadius: 3, mb: 2 }}
+                  sx={{ width: { xs: "100%", sm: 380, md: 480 }, borderRadius: 1, mb: 2 }}
                 />
               )}
               <Grid container sx={{ color: "text.primary" }}>

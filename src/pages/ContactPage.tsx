@@ -17,7 +17,7 @@ export default function ContactPage() {
       />
       <PageBanner title={t("ContactPage.ContactBannerTitle")} content={t("ContactPage.ContactBannerText")} />
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
-        <Card sx={{ borderRadius: 4, p: { xs: 3, md: 6 } }}>
+        <Card sx={{ p: { xs: 3, md: 6 } }}>
           <EmailForm />
         </Card>
       </Container>

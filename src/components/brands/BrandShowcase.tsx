@@ -14,7 +14,7 @@ export default function BrandShowcase() {
         <Card
           key={brand.name}
           component="article"
-          sx={{ borderRadius: 4, p: { xs: 2, md: 4 } }}
+          sx={{ p: { xs: 2, md: 4 } }}
         >
           <Grid container spacing={4} alignItems="center" direction={{ xs: "column", md: index % 2 ? "row-reverse" : "row" }}>
             <Grid item xs={12} md={6}>
@@ -23,7 +23,7 @@ export default function BrandShowcase() {
                 image={getImage(brand.image)}
                 alt={`${brand.name} auto parts`}
                 loading="lazy"
-                sx={{ borderRadius: 3 }}
+                sx={{ borderRadius: 1 }}
               />
               <CardContent sx={{ px: 0 }}>
                 <Typography variant="h3" component="h3" gutterBottom>

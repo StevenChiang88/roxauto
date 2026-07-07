@@ -10,7 +10,7 @@ interface BrandCardProps {
 export default function BrandCard({ name, text, image }: BrandCardProps) {
   return (
     <Grid item xs={12} sm={6}>
-      <Card sx={{ height: "100%", borderRadius: 4 }}>
+      <Card sx={{ height: "100%" }}>
         <CardMedia component="img" image={getImage(image)} alt={`${name} auto parts`} loading="lazy" />
         <CardContent sx={{ p: 3 }}>
           <Typography variant="h3" component="h3" gutterBottom>
