@@ -1,5 +1,5 @@
-/** Canonical site URL — update when moving to a custom domain. */
-export const SITE_URL = "https://stevenchiang88.github.io/roxauto";
+/** Canonical site URL — update when the production domain is decided. */
+export const SITE_URL = "https://roxauto.vercel.app";
 
 export const CONTACT_EMAIL = "rox@rox.com.tw";
 export const FACEBOOK_URL = "https://www.facebook.com/roxqualityparts/";

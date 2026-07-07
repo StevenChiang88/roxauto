@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Deployed to GitHub Pages under /roxauto/. Change `base` to "/" for a custom domain.
+// Deployed on Vercel at the domain root.
 export default defineConfig({
-  base: "/roxauto/",
+  base: "/",
   plugins: [react()],
   build: {
     outDir: "dist",

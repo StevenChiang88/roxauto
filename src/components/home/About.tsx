@@ -15,7 +15,7 @@ export default function About() {
   }));
 
   return (
-    <Box component="section" sx={{ backgroundColor: "background.paper", py: { xs: 6, md: 10 } }}>
+    <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
         <Grid container spacing={{ xs: 4, md: 8 }}>
           <Grid item xs={12} md={5}>

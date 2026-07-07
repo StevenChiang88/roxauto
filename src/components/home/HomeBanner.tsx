@@ -10,7 +10,7 @@ export default function HomeBanner() {
   const { t } = useTranslation();
 
   return (
-    <Box component="section" sx={{ backgroundColor: "background.paper", py: { xs: 6, md: 10 } }}>
+    <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
         <Grid container spacing={{ xs: 4, md: 8 }} alignItems="center">
           <Grid item xs={12} md={6}>

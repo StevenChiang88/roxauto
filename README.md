@@ -22,13 +22,14 @@ npm run build          # typecheck + production build
 npm run preview        # preview the build
 ```
 
-## Branches
+## Branches & deployment (Vercel)
 
 - `style/frosted-glass` — airy frosted-glass look: pastel backdrop, translucent blurred white surfaces
-- `style/glassmorphism` — dark-first glassmorphism: vivid gradient mesh, glass cards, neon cyan/violet accents
-- `style/minimalism` — black & white minimalism: zero radius, hairline borders, no shadows
+- `style/glassmorphism` — dark-first glassmorphism: vivid gradient mesh, glass cards, neon accents
 
-All three share the same layout/components; the look is driven by `src/theme/theme.ts` + `src/components/BackgroundDecor.tsx`.
+Both share the same layout/components; the look is driven by `src/theme/theme.ts` + `src/components/BackgroundDecor.tsx`.
+
+Connected to Vercel, every pushed branch gets its own Preview Deployment URL, so each style can be reviewed side by side. After choosing one, merge it into `main` (the Production branch) and update `SITE_URL` in `src/config/site.ts` plus the URLs in `index.html`, `public/robots.txt`, `public/sitemap.xml` if the domain changes.
 
 ## SEO
 
