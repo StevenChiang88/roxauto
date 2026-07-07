@@ -23,10 +23,11 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const prefersLight = useMediaQuery("(prefers-color-scheme: light)");
   const [mode, setMode] = useState<PaletteMode>(() => {
     const stored = localStorage.getItem(MODE_KEY);
-    return stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+    // Glassmorphism is dark-first: only follow an explicit light preference
+    return stored === "dark" || stored === "light" ? stored : prefersLight ? "light" : "dark";
   });
 
   const colorMode = useMemo(

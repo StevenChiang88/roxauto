@@ -1,46 +1,47 @@
-import { alpha, createTheme, type PaletteMode, type Theme } from "@mui/material";
+import { createTheme, type PaletteMode, type Theme } from "@mui/material";
 
 /**
- * Design tokens. Each style branch swaps ONLY this file (plus
- * BackgroundDecor.tsx) to change the whole look.
+ * Glassmorphism — dark-first. Vivid gradient mesh behind translucent
+ * glass cards, neon cyan→violet accents, glowing edges.
  */
-const RADIUS = 6;
-const ACCENT = "#2563EB";
-const ACCENT_SECONDARY = "#F59E0B";
+const RADIUS = 12;
+const CYAN = "#22D3EE";
+const VIOLET = "#8B5CF6";
 
-/** Hand-crafted, non-palette visual tokens used by custom components. */
 export const BRAND = {
-  /** ContactBox CTA band */
   cta: {
-    background: "linear-gradient(120deg, #2563EB 0%, #1E40AF 100%)",
+    background: "linear-gradient(120deg, rgba(34, 211, 238, 0.55) 0%, rgba(139, 92, 246, 0.65) 100%)",
     color: "#FFFFFF",
-    backdropFilter: "none",
-    border: "none",
+    backdropFilter: "blur(20px)",
+    border: "1px solid rgba(255,255,255,0.22)",
   },
-  /** PageBanner photo overlay */
-  heroOverlay: "linear-gradient(rgba(10, 15, 28, 0.72), rgba(10, 15, 28, 0.72))",
+  heroOverlay: "linear-gradient(rgba(11, 16, 38, 0.68), rgba(11, 16, 38, 0.78))",
 } as const;
 
 export function getTheme(mode: PaletteMode): Theme {
   const isDark = mode === "dark";
 
+  const glassBg = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(255, 255, 255, 0.5)";
+  const glassBorder = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(255, 255, 255, 0.7)";
+
   return createTheme({
     palette: {
       mode,
-      primary: { main: ACCENT },
-      secondary: { main: ACCENT_SECONDARY, contrastText: "#FFFFFF" },
+      primary: { main: CYAN, contrastText: "#06202A" },
+      secondary: { main: VIOLET, contrastText: "#FFFFFF" },
       background: isDark
-        ? { default: "#0F1420", paper: "#161D2E" }
-        : { default: "#F6F8FB", paper: "#FFFFFF" },
+        ? { default: "#0B1026", paper: glassBg }
+        : { default: "#EDF0FA", paper: glassBg },
       text: isDark
-        ? { primary: "#E8ECF4", secondary: "#9AA5B8" }
-        : { primary: "#101828", secondary: "#5D6B82" },
+        ? { primary: "#EAECFF", secondary: "#A3ACCF" }
+        : { primary: "#161B33", secondary: "#4E5878" },
+      divider: isDark ? "rgba(255,255,255,0.12)" : "rgba(22,27,51,0.12)",
     },
     shape: { borderRadius: RADIUS },
     typography: {
       fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-      h1: { fontSize: "clamp(2rem, 4vw, 3.25rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.02em" },
-      h2: { fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 700, letterSpacing: "-0.01em" },
+      h1: { fontSize: "clamp(2rem, 4vw, 3.4rem)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.02em" },
+      h2: { fontSize: "clamp(1.5rem, 3vw, 2.3rem)", fontWeight: 700, letterSpacing: "-0.01em" },
       h3: { fontSize: "clamp(1.2rem, 2vw, 1.5rem)", fontWeight: 700 },
       h4: { fontSize: "1.15rem", fontWeight: 600 },
       subtitle1: { fontSize: "1.05rem", lineHeight: 1.7 },
@@ -52,24 +53,34 @@ export function getTheme(mode: PaletteMode): Theme {
         styleOverrides: {
           root: {
             backgroundImage: "none",
-            backgroundColor: alpha(isDark ? "#161D2E" : "#FFFFFF", 0.85),
-            backdropFilter: "blur(12px)",
-            color: isDark ? "#E8ECF4" : "#101828",
+            backgroundColor: isDark ? "rgba(11, 16, 38, 0.55)" : "rgba(255, 255, 255, 0.55)",
+            backdropFilter: "blur(18px) saturate(160%)",
+            color: isDark ? "#EAECFF" : "#161B33",
             boxShadow: "none",
-            borderBottom: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(16,24,40,0.08)"}`,
+            borderBottom: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(22,27,51,0.08)"}`,
           },
         },
       },
       MuiButton: {
         styleOverrides: {
-          root: { borderRadius: RADIUS, paddingInline: "1.4rem", paddingBlock: "0.6rem" },
+          root: { borderRadius: RADIUS, paddingInline: "1.5rem", paddingBlock: "0.65rem" },
           containedPrimary: {
-            boxShadow: "0 8px 20px -8px rgba(37, 99, 235, 0.6)",
-            ":hover": { boxShadow: "0 10px 24px -6px rgba(37, 99, 235, 0.7)" },
+            background: `linear-gradient(120deg, ${CYAN} 0%, ${VIOLET} 100%)`,
+            color: "#FFFFFF",
+            boxShadow: "0 8px 28px -10px rgba(139, 92, 246, 0.8)",
+            ":hover": {
+              background: `linear-gradient(120deg, #3ADCF5 0%, #9B6FF8 100%)`,
+              boxShadow: "0 10px 32px -8px rgba(139, 92, 246, 0.9)",
+            },
           },
           containedSecondary: {
-            boxShadow: "0 8px 20px -8px rgba(245, 158, 11, 0.6)",
-            ":hover": { boxShadow: "0 10px 24px -6px rgba(245, 158, 11, 0.7)" },
+            boxShadow: "0 8px 28px -10px rgba(139, 92, 246, 0.7)",
+          },
+          outlinedPrimary: {
+            borderColor: "rgba(34, 211, 238, 0.5)",
+            backgroundColor: "rgba(34, 211, 238, 0.06)",
+            backdropFilter: "blur(12px)",
+            color: isDark ? CYAN : "#0E7490",
           },
         },
       },
@@ -78,18 +89,38 @@ export function getTheme(mode: PaletteMode): Theme {
           root: {
             backgroundImage: "none",
             borderRadius: RADIUS,
-            border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(16,24,40,0.08)"}`,
-            boxShadow: isDark ? "0 4px 20px rgba(0,0,0,0.35)" : "0 4px 20px rgba(16,24,40,0.06)",
+            backgroundColor: glassBg,
+            backdropFilter: "blur(18px)",
+            border: `1px solid ${glassBorder}`,
+            boxShadow: "0 8px 32px rgba(2, 6, 23, 0.35)",
             transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
             ":hover": {
               transform: "translateY(-4px)",
-              boxShadow: isDark ? "0 12px 32px rgba(0,0,0,0.5)" : "0 12px 32px rgba(16,24,40,0.12)",
+              borderColor: "rgba(34, 211, 238, 0.45)",
+              boxShadow: "0 14px 44px rgba(2, 6, 23, 0.5), 0 0 24px rgba(34, 211, 238, 0.12)",
             },
           },
         },
       },
-      MuiDrawer: { styleOverrides: { paper: { backgroundImage: "none" } } },
-      MuiMenu: { styleOverrides: { paper: { backgroundImage: "none" } } },
+      MuiDrawer: {
+        styleOverrides: {
+          paper: {
+            backgroundImage: "none",
+            backgroundColor: isDark ? "rgba(11, 16, 38, 0.75)" : "rgba(255, 255, 255, 0.75)",
+            backdropFilter: "blur(24px) saturate(160%)",
+          },
+        },
+      },
+      MuiMenu: {
+        styleOverrides: {
+          paper: {
+            backgroundImage: "none",
+            backgroundColor: isDark ? "rgba(17, 24, 48, 0.8)" : "rgba(255, 255, 255, 0.8)",
+            backdropFilter: "blur(20px)",
+            border: `1px solid ${glassBorder}`,
+          },
+        },
+      },
     },
   });
 }
