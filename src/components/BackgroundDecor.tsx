@@ -2,7 +2,8 @@ import { Box, useTheme } from "@mui/material";
 
 /**
  * Hand-crafted glassmorphism backdrop: deep navy canvas with vivid
- * violet/cyan/magenta light blobs for the glass layers to diffuse.
+ * violet/cyan/magenta light blobs, strong enough to visibly diffuse
+ * through the glass layers above.
  */
 export default function BackgroundDecor() {
   const { palette } = useTheme();
@@ -10,15 +11,17 @@ export default function BackgroundDecor() {
 
   const blobs: Array<{ top: string; left: string; size: number; color: string }> = isDark
     ? [
-        { top: "-15%", left: "-10%", size: 620, color: "rgba(124, 58, 237, 0.4)" },
-        { top: "20%", left: "70%", size: 680, color: "rgba(6, 182, 212, 0.32)" },
-        { top: "65%", left: "15%", size: 560, color: "rgba(219, 39, 119, 0.26)" },
-        { top: "80%", left: "70%", size: 480, color: "rgba(124, 58, 237, 0.3)" },
+        { top: "-12%", left: "-10%", size: 700, color: "rgba(124, 58, 237, 0.55)" },
+        { top: "15%", left: "65%", size: 760, color: "rgba(6, 182, 212, 0.45)" },
+        { top: "48%", left: "10%", size: 640, color: "rgba(219, 39, 119, 0.38)" },
+        { top: "72%", left: "60%", size: 620, color: "rgba(124, 58, 237, 0.45)" },
+        { top: "92%", left: "20%", size: 520, color: "rgba(6, 182, 212, 0.35)" },
       ]
     : [
-        { top: "-15%", left: "-10%", size: 620, color: "rgba(167, 139, 250, 0.45)" },
-        { top: "20%", left: "70%", size: 680, color: "rgba(103, 232, 249, 0.5)" },
-        { top: "65%", left: "15%", size: 560, color: "rgba(249, 168, 212, 0.4)" },
+        { top: "-12%", left: "-10%", size: 700, color: "rgba(167, 139, 250, 0.65)" },
+        { top: "15%", left: "65%", size: 760, color: "rgba(103, 232, 249, 0.7)" },
+        { top: "48%", left: "10%", size: 640, color: "rgba(249, 168, 212, 0.6)" },
+        { top: "78%", left: "55%", size: 560, color: "rgba(167, 139, 250, 0.55)" },
       ];
 
   return (
@@ -45,7 +48,7 @@ export default function BackgroundDecor() {
             height: blob.size,
             borderRadius: "50%",
             background: `radial-gradient(circle, ${blob.color} 0%, transparent 70%)`,
-            filter: "blur(90px)",
+            filter: "blur(80px)",
           }}
         />
       ))}
